@@ -1,0 +1,25 @@
+{
+  "id": "quick-launch",
+  "title": "Quick Launch",
+  "description": "Hub central para todos os módulos Quick. Acesse qualquer módulo da coleção com um clique.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "O Vilão Midas",
+      "url": "https://www.patreon.com/cw/Midas316"
+    }
+  ],
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "scripts": ["scripts/main.js"],
+  "styles": ["styles/quick-launch.css"],
+  "languages": [
+    { "lang": "en",    "name": "English",            "path": "languages/en.json" },
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "languages/pt-BR.json" }
+  ],
+  "url": "https://www.patreon.com/cw/Midas316",
+  "manifest": "https://raw.githubusercontent.com/Midas-97/quick-launch/refs/heads/main/module.json",
+  "download": "https://github.com/Midas-97/quick-launch/archive/refs/heads/main.zip"
+}

@@ -1,0 +1,12 @@
+{
+  "QL.Sidebar.Tooltip": "Quick Launch — Module Hub",
+  "QL.App.Title": "Quick Launch — Module Hub",
+  "QL.App.Subtitle": "Your Quick Collection",
+  "QL.Card.Open": "Open",
+  "QL.Card.Locked": "Not Installed",
+  "QL.Card.GetModule": "Get on Patreon",
+  "QL.Card.Installed": "Installed",
+  "QL.Card.Version": "v",
+  "QL.Notify.NotInstalled": "Module not installed. Get it on Patreon!",
+  "QL.Notify.Opening": "Opening"
+}

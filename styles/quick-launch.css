@@ -1,0 +1,478 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   QUICK LAUNCH — Hub de Módulos
+   Author: O Vilão Midas
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Sidebar Button ─────────────────────────────────────────────────────── */
+#ql-scene-btn button.ql-launch-btn {
+  position: relative;
+  font-size: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+}
+
+#ql-scene-btn button.ql-launch-btn::after {
+  content: "QL";
+  font-family: "Signika", serif;
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: inherit;
+  line-height: 1;
+}
+
+/* ── Application Window ─────────────────────────────────────────────────── */
+#quick-launch-app {
+  position: fixed;
+  z-index: 9999;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 780px;
+  max-width: 95vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(160deg, #0f0f17 0%, #141420 60%, #0c0c14 100%);
+  border: 1px solid rgba(255, 215, 80, 0.18);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 80, 0.06),
+    0 8px 40px rgba(0, 0, 0, 0.8),
+    0 0 80px rgba(255, 215, 80, 0.04) inset;
+  overflow: hidden;
+  animation: ql-appear 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes ql-appear {
+  from { opacity: 0; transform: translate(-50%, -52%) scale(0.94); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.ql-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px 14px;
+  background: linear-gradient(90deg, rgba(255,200,60,0.07) 0%, transparent 60%);
+  border-bottom: 1px solid rgba(255, 215, 80, 0.1);
+  flex-shrink: 0;
+}
+
+.ql-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ql-logo {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  border: 1.5px solid rgba(255, 215, 80, 0.35);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Signika", serif;
+  font-size: 13px;
+  font-weight: 900;
+  color: #ffd640;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 16px rgba(255, 215, 80, 0.15);
+  text-shadow: 0 0 12px rgba(255, 215, 80, 0.6);
+  flex-shrink: 0;
+}
+
+.ql-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ql-title {
+  font-family: "Signika", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffd640;
+  text-shadow: 0 0 18px rgba(255, 215, 80, 0.35);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.ql-subtitle {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: "Signika", serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.ql-stats {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.ql-stat {
+  text-align: center;
+}
+
+.ql-stat-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  font-family: "Signika", serif;
+  line-height: 1;
+}
+
+.ql-stat-label {
+  display: block;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.ql-stat.installed .ql-stat-value { color: #4caf7d; text-shadow: 0 0 10px rgba(76,175,125,0.4); }
+.ql-stat.locked    .ql-stat-value { color: rgba(255,255,255,0.3); }
+
+.ql-stat-divider {
+  width: 1px;
+  height: 30px;
+  background: rgba(255,255,255,0.08);
+}
+
+.ql-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ql-close-btn:hover {
+  background: rgba(220, 60, 60, 0.2);
+  border-color: rgba(220, 60, 60, 0.4);
+  color: #ff6b6b;
+}
+
+/* ── Grid ───────────────────────────────────────────────────────────────── */
+.ql-grid-wrapper {
+  overflow-y: auto;
+  padding: 20px 20px 16px;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,215,80,0.2) transparent;
+}
+
+.ql-grid-wrapper::-webkit-scrollbar       { width: 5px; }
+.ql-grid-wrapper::-webkit-scrollbar-track { background: transparent; }
+.ql-grid-wrapper::-webkit-scrollbar-thumb { background: rgba(255,215,80,0.2); border-radius: 4px; }
+
+.ql-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* ── Module Card ────────────────────────────────────────────────────────── */
+.ql-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.ql-card.installed:hover {
+  transform: translateY(-3px) scale(1.015);
+}
+
+.ql-card.locked {
+  cursor: default;
+  filter: blur(1.5px) grayscale(0.6) brightness(0.65);
+  pointer-events: none; /* desativa cliques nos elementos internos */
+}
+
+/* Reativa pointer-events só no botão do Patreon */
+.ql-card.locked .ql-btn-patreon {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Color accent bar on left */
+.ql-card-accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+  transition: width 0.2s ease;
+}
+
+.ql-card.installed:hover .ql-card-accent {
+  width: 4px;
+}
+
+/* Glow on hover for installed */
+.ql-card.installed:hover {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Card inner */
+.ql-card-inner {
+  padding: 14px 14px 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+/* Card top row: icon + title + badge */
+.ql-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ql-card-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.ql-card.installed:hover .ql-card-icon {
+  transform: scale(1.08);
+}
+
+/* icon já recebe o filtro do card pai */
+
+.ql-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ql-card-title {
+  font-family: "Signika", serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #e8e4d0;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0 0 3px;
+}
+
+.ql-card.locked .ql-card-title {
+  color: rgba(255,255,255,0.35);
+}
+
+.ql-card-version {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  font-family: monospace;
+}
+
+.ql-card.installed .ql-card-version {
+  color: rgba(255,255,255,0.4);
+}
+
+/* Status badge */
+.ql-card-badge {
+  flex-shrink: 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 20px;
+  font-family: "Signika", serif;
+}
+
+.ql-card-badge.installed {
+  background: rgba(76, 175, 125, 0.15);
+  border: 1px solid rgba(76, 175, 125, 0.35);
+  color: #4caf7d;
+}
+
+.ql-card-badge.locked {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.3);
+}
+
+/* Description */
+.ql-card-desc {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.5;
+}
+
+/* desc dos locked: herdam o filtro do card pai */
+
+/* Card actions */
+.ql-card-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.ql-btn {
+  flex: 1;
+  height: 28px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: "Signika", serif;
+  letter-spacing: 0.3px;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ql-btn-open {
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.ql-btn-open:hover {
+  background: rgba(255,255,255,0.18);
+  border-color: rgba(255,255,255,0.25);
+}
+
+.ql-btn-patreon {
+  flex: none;
+  width: 28px;
+  background: rgba(249, 104, 84, 0.12);
+  border: 1px solid rgba(249, 104, 84, 0.25);
+  color: #f96854;
+}
+
+.ql-btn-patreon:hover {
+  background: rgba(249, 104, 84, 0.22);
+  border-color: rgba(249, 104, 84, 0.45);
+}
+
+.ql-btn-locked-open {
+  color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: not-allowed;
+  flex: 1;
+}
+
+/* Lock overlay on locked cards */
+.ql-lock-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  background: rgba(0,0,0,0.55);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.ql-footer {
+  padding: 10px 20px 14px;
+  border-top: 1px solid rgba(255,215,80,0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.ql-footer-text {
+  font-size: 10.5px;
+  color: rgba(255,255,255,0.25);
+  font-family: "Signika", serif;
+}
+
+.ql-footer-link {
+  font-size: 10.5px;
+  color: #f96854;
+  text-decoration: none;
+  font-family: "Signika", serif;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ql-footer-link:hover { opacity: 1; }
+
+/* ── Sem backdrop — janela flutuante limpa sobre o Foundry ──────────────── */
+
+/* ── Cards bloqueados: blur apenas no conteúdo interno ──────────────────── */
+.ql-card.locked .ql-card-inner {
+  filter: blur(1.5px);
+  user-select: none;
+}
+
+.ql-card.locked .ql-card-actions {
+  filter: none;
+  pointer-events: all;
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Keyboard shortcut hint on cards ────────────────────────────────────── */
+.ql-card-shortcut {
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  font-family: monospace;
+}
+
+kbd.ql-kbd {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 9px;
+}
+
+/* ── Responsive: 2 columns on small screens ────────────────────────────── */
+@media (max-width: 600px) {
+  .ql-grid { grid-template-columns: repeat(2, 1fr); }
+  #quick-launch-app { width: 95vw; }
+}
